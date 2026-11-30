@@ -172,6 +172,8 @@ Note: This is the general expansion order, but some contexts block or alter some
 For example, quoting prevents word splitting and filename expansion, while contexts  
 such as `[[...]]`, `((...))`, assignments have their own special parsing rules.
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ## Comments
 
 Everything after `#` is ignored. It can be added at the end of a running command.  
@@ -185,6 +187,8 @@ echo 1 2 3 # 4 5 6
 # A comment line:
 # this wont do anything
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ## Expansion and word processing
 
@@ -254,9 +258,13 @@ Use globbing characters as normal ones `\` - escape character
 ls file\?.txt
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Expanding
 ...
 
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Brace expansion
 
@@ -297,6 +305,8 @@ echo s{1,2}{3,4}  # out: s13 s14 s23 s24
 mkdir dir{1..10}
 echo dir{1..10}
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Quoting and word splitting
 
@@ -342,6 +352,8 @@ Using quotes may give different results:
 ./script.sh '$(cat a file)'  # 1 arg (not expanded)
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### ANSI-C quoting
 
 Syntax
@@ -372,6 +384,8 @@ Covers special characters
 \uHHHH
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Process substitution
 
 ```bash
@@ -381,6 +395,8 @@ cat <(echo hello)
 echo hello > >(cat)
 tee >(gzip > a.gz) >(gzip > b.gz) < input.txt >/dev/null
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Command substitution
 
@@ -392,6 +408,8 @@ It is important that this will pass the text, not the exit code e.g. to if state
 echo $(ls *.txt | grep Sample_*)
 SOME_VAR=$(python3 -c "print('ABCD1234')")
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ## Variables and data structures
 
@@ -575,6 +593,8 @@ my_func() {
 }
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Special variables
 
 Bash variables
@@ -604,6 +624,8 @@ IFS - Internal Field Separator. Bash shell variable related to Bash word splitti
 SHELL - print the used shell, e.g.: /bin/bash
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Arrays
 
 ```bash
@@ -628,6 +650,8 @@ echo ${AN_ARRAY[-3]}
 echo ${AN_ARRAY[-50]}
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Associative arrays
 
 Simmilar to Python dict.
@@ -650,6 +674,8 @@ echo ${!my_dict[@]}
 # echo all values
 echo ${my_dict[@]}
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ## Arithmetic and expressions
 
@@ -851,6 +877,8 @@ Further topics:
 - C-style for loops
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Arithmetic evaluation vs. arithmetic expansion
 
 Bash provides two constructs for evaluating arithmetic expressions: `(( ... ))` and `$(( ... ))`.  
@@ -869,6 +897,8 @@ With `$(( ... ))`, the result of the expression is substituted:
 ```bash
 y=$(( 7 % 2 ))  # Command result substituted
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Comparison operators
 
@@ -933,6 +963,8 @@ keep it colorless when put to a file/pipe/etc.
 ./script.sh | grep something
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Test command
 
 Use these e.g. in an 'if' statement. Check status of a previously executed  
@@ -977,6 +1009,8 @@ Connecting tests with logical operators (different than in `[[ ]]`)
 [ test1 ] && [ test2 ] || [ test3 ]
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Extended test command
 
 It is a test command that has additional abilities in comparison with the basic one.  
@@ -1006,6 +1040,8 @@ SOME_NAME="First Second"
 ```bash
 # Boolean operators inside the brackets && ||
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ## Control flow
 
@@ -1072,6 +1108,8 @@ if ./check_mount.sh; then
 fi
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### if-elif-else-fi oneliners
 
 Due to hard readability it is not advised to make conditionals larger than  
@@ -1094,6 +1132,8 @@ if-elif-else
 ```bash
 if [ "$#" -eq 1 ]; then echo "1 arg"; elif [ "$#" -eq 2 ]; then echo "2 args"; else echo "Other num. of args"; fi
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 #### case-esac
 
@@ -1194,6 +1234,8 @@ case $ROLE in
 esac
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Loops
 
 #### for
@@ -1215,6 +1257,8 @@ do
 done
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### while
 
 ```bash
@@ -1222,6 +1266,8 @@ done
 # break and continue
 # nested loops
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Exit status
 
@@ -1251,6 +1297,8 @@ exit 1   # May indicate general, not catched fail
 exit 13  # May indicate some parsing error
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Get an argument
 
 These are special variables used to retrieve arguments passed to the  
@@ -1264,6 +1312,8 @@ echo "First arg: $1"
 echo "Second arg: $2"
 echo "Third arg: $3"
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Check number of arguments
 
@@ -1285,6 +1335,8 @@ if [ "$#" -ne 3 ]; then
 	exit 1
 fi
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ## Command execution and composition
 
@@ -1326,6 +1378,8 @@ The main reason is to treat multiple commands as a single unit, and to apply the
 } > diag.log 2>&1
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Subshell
 
 Run a command in an isolated child process. No output capture.
@@ -1352,12 +1406,16 @@ echo $VAR  # '(date)'
 )
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Sourcing
 
 ```bash
 source script.sh
 . script.sh
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Connectors
 
@@ -1368,9 +1426,13 @@ source script.sh
 ;
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### Piping
 
 `|` - pipe used for redirection of first function's output as a second function's input
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Redirection
 
@@ -1395,6 +1457,8 @@ ls *.md /one/project/ >> list_of_projects_files.txt
 # Only redirect stderr to stdout without redirecting stdout anywhere explicitly
 2>&1
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Heredoc
 
@@ -1435,6 +1499,8 @@ NAME
 ```
 
 Shell performs no expansion. Content is treated literally.
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ## Functions
 
@@ -1492,6 +1558,8 @@ my_function 1 '2 a' $VAR
 my_function file_{1..20}.temp
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ## Bash builtins
 
 You can check if a command is a builtin with
@@ -1504,48 +1572,84 @@ type -t command_name
 
 #### read
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### printf
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Functions and parameters
 
 #### local
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### return
+
+[↑ Back to TOC](#Table-of-Contents)
 
 #### shift
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### getopts
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Variables and environment
 
 #### unser
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### export
+
+[↑ Back to TOC](#Table-of-Contents)
 
 #### declare
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### typeset
+
+[↑ Back to TOC](#Table-of-Contents)
 
 
 ### Script control
 
 #### exit
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### break
+
+[↑ Back to TOC](#Table-of-Contents)
 
 #### continue
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### trap
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ### Shell control
 
 #### set
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### source
+
+[↑ Back to TOC](#Table-of-Contents)
 
 #### exec
 
+[↑ Back to TOC](#Table-of-Contents)
+
 #### eval
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ## Scripting
 
@@ -1555,6 +1659,8 @@ type -t command_name
 #!
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ### execution permission
 
 ```text
@@ -1562,9 +1668,13 @@ type -t command_name
 chmod +x
 ```
 
+[↑ Back to TOC](#Table-of-Contents)
+
 ## Best practices
 
 ...
+
+[↑ Back to TOC](#Table-of-Contents)
 
 ## Patterns and code examples
 
@@ -1593,3 +1703,5 @@ for i in {1..10}; do your_command >/dev/null || break; done
 # Stdout supression and exit script outside of a loop
 your_command >/dev/null || exit 1
 ```
+
+[↑ Back to TOC](#Table-of-Contents)
