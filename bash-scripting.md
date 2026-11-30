@@ -186,7 +186,9 @@ echo 1 2 3 # 4 5 6
 # this wont do anything
 ```
 
-## Globbing
+## Expansion and word processing
+
+### Globbing
 
 Examples based on ls command.  
 This happens at the shell parsing stage, not inside the command.  
@@ -252,7 +254,148 @@ Use globbing characters as normal ones `\` - escape character
 ls file\?.txt
 ```
 
-## Variables
+### Expanding
+...
+
+
+### Brace expansion
+
+Provides various ways to expand a range into values.
+Don't use spaces inside the brackets, or it will not work correctly!
+
+```bash
+# echo {n..k} includes both <n:k> with step 1
+echo {1..10}
+
+# echo {n..k} where n > k
+echo {10..1}
+
+# echo {n..k..s} includes both <n:k> with step s
+echo {1..10..2}
+
+# echo {n..k..s} where n > k
+echo {10..1..2}
+
+# echo {n..k} where the range is in characters
+echo {a..f}
+
+# echo range of characters with a step
+echo {a..h..2}
+
+# expand predefined values
+# NOTE: No spaces between characters!
+# Spaces will determine delimiters between files names.
+touch file_{100,200,300}
+
+# nesting expansion
+echo a{s{1,2,3},g{1,2,3}}  # out: as1 as2 as3 ag1 ag2 ag3
+
+# cartesian combination
+echo s{1,2}{3,4}  # out: s13 s14 s23 s24
+
+# usage examples
+mkdir dir{1..10}
+echo dir{1..10}
+```
+
+### Quoting and word splitting
+
+Unquoted - full expansion + word-splitting + globbing
+
+```bash
+echo a b c  # 3 separate characters.
+```
+
+Single quotes - no expansion at all. Preserving literal value of each character.  
+`$VAR` stays as text. Can't put `'` inside also with esc character `\`.
+
+```bash
+echo '$VAR'
+echo 'echo $(cat a_file.txt) >> b_file.txt' >> some_script.sh  # Puts cmd in script
+echo 'a b c'  # One string. No word splitting
+```
+
+Double quotes - variables and commands expand. Globbing, word splitting suppressed.
+
+```bash
+echo "$VAR"  # Prints value
+echo "\""  # Escape characters work - output (")
+echo "$(cmd)"  # Expands command
+echo "a b c"  # One string. No word splitting
+```
+
+Word-splitting
+
+```bash
+./print_first_arg.sh a b c  # 'a'
+./print_first_arg.sh 'a b' c  # 'a b'
+./print_first_arg.sh "a b" c  # 'a b'
+```
+
+Using quotes may give different results:
+
+```bash
+./script.sh "a b c"  # one argument
+./script.sh 1 'a b'  # two arguments
+./script.sh $(cat a_file)  # 14 args
+./script.sh "$(cat a_file)"  # 5 args
+./script.sh '$(cat a file)'  # 1 arg (not expanded)
+```
+
+### ANSI-C quoting
+
+Syntax
+
+```bash
+$'...'
+```
+
+Covers special characters
+
+```bash
+# Newline
+\n
+
+# Tab
+\t
+
+# Backslash
+\\
+
+# Single quote
+\'
+
+# Hexadecimal character
+\xHH
+
+# Unicode character
+\uHHHH
+```
+
+### Process substitution
+
+```bash
+diff <(sort a.txt) <(sort b.txt)
+cat <(echo hello)
+
+echo hello > >(cat)
+tee >(gzip > a.gz) >(gzip > b.gz) < input.txt >/dev/null
+```
+
+### Command substitution
+
+Run a command and substitute its output into the surrounding command line as text.  
+It is important that this will pass the text, not the exit code e.g. to if statement.
+
+```bash
+# Print output from a command/pipe/etc.
+echo $(ls *.txt | grep Sample_*)
+SOME_VAR=$(python3 -c "print('ABCD1234')")
+```
+
+## Variables and data structures
+
+### Variables
 
 Variables are used to store value. They are assigned simply with equal sign, but no spaces inbetween.  
 The name may contain characters from the range `[a-zA-Z0-9_]`, but the name can't start from a number.  
@@ -432,7 +575,7 @@ my_func() {
 }
 ```
 
-## Special variables
+### Special variables
 
 Bash variables
 
@@ -461,17 +604,7 @@ IFS - Internal Field Separator. Bash shell variable related to Bash word splitti
 SHELL - print the used shell, e.g.: /bin/bash
 ```
 
-## Process substitution
-
-```bash
-diff <(sort a.txt) <(sort b.txt)
-cat <(echo hello)
-
-echo hello > >(cat)
-tee >(gzip > a.gz) >(gzip > b.gz) < input.txt >/dev/null
-```
-
-## Arrays
+### Arrays
 
 ```bash
 # 5 elements array with elements indexed 0:len-1
@@ -495,7 +628,7 @@ echo ${AN_ARRAY[-3]}
 echo ${AN_ARRAY[-50]}
 ```
 
-## Associative arrays
+### Associative arrays
 
 Simmilar to Python dict.
 
@@ -518,225 +651,9 @@ echo ${!my_dict[@]}
 echo ${my_dict[@]}
 ```
 
-## Expanding
-...
+## Arithmetic and expressions
 
-## Quoting and word splitting
-
-Unquoted - full expansion + word-splitting + globbing
-
-```bash
-echo a b c  # 3 separate characters.
-```
-
-Single quotes - no expansion at all. Preserving literal value of each character.  
-`$VAR` stays as text. Can't put `'` inside also with esc character `\`.
-
-```bash
-echo '$VAR'
-echo 'echo $(cat a_file.txt) >> b_file.txt' >> some_script.sh  # Puts cmd in script
-echo 'a b c'  # One string. No word splitting
-```
-
-Double quotes - variables and commands expand. Globbing, word splitting suppressed.
-
-```bash
-echo "$VAR"  # Prints value
-echo "\""  # Escape characters work - output (")
-echo "$(cmd)"  # Expands command
-echo "a b c"  # One string. No word splitting
-```
-
-Word-splitting
-
-```bash
-./print_first_arg.sh a b c  # 'a'
-./print_first_arg.sh 'a b' c  # 'a b'
-./print_first_arg.sh "a b" c  # 'a b'
-```
-
-Using quotes may give different results:
-
-```bash
-./script.sh "a b c"  # one argument
-./script.sh 1 'a b'  # two arguments
-./script.sh $(cat a_file)  # 14 args
-./script.sh "$(cat a_file)"  # 5 args
-./script.sh '$(cat a file)'  # 1 arg (not expanded)
-```
-
-## ANSI-C quoting
-
-Syntax
-
-```bash
-$'...'
-```
-
-Covers special characters
-
-```bash
-# Newline
-\n
-
-# Tab
-\t
-
-# Backslash
-\\
-
-# Single quote
-\'
-
-# Hexadecimal character
-\xHH
-
-# Unicode character
-\uHHHH
-```
-
-## Piping
-
-`|` - pipe used for redirection of first function's output as a second function's input
-
-## Comparison operators
-
-Use these in a test command - see test command paragraph.  
-Usually we thing about such tests as 'a compared to b', but  
-some of these flags just check things on one argument.  
-This way it may look like 'check b', e.g.: `-x /path/scr`.
-
-Comparing numbers
-
-```text
--eq - Equal
--ne - Not equal
--lt - Less than
--le - Less than or equal
--gt - Greater than
--ge - Greater than or equal
-```
-
-Comparing strings
-
-```text
-=   - Equal
-==  - Equal
-!=  - Not equal
-<   - If comes before alphabetically
->   - If comes after alphabetically
-```
-
-Files and directories
-
-```text
--e  - exists
--f  - exists and is a regular file
--d  - exists and is a directory
--r  - readable
--w  - writable
--x  - executable
--s  - exists and is not empty
--z  - exists and is empty
--L  - symbolic link
-```
-
-File descriptors  
-This one may be a bit harder to understand.  
-It is about catching where do the stdin, stdout, stderr go.  
-It may be useful to e.g. color output text only if it goes to terminal and  
-keep it colorless when put to a file/pipe/etc.
-
-```text
-# Definition
--t 0 - stdin is a terminal
--t 1 - stdout is a terminal
--t 2 - stderr is a terminal
-
-# [[ -t 1 ]] true
-./script.sh
-
-# [[ -t 1 ]] false
-./script.sh 1>/dev/null
-./script.sh > output.txt
-./script.sh | grep something
-```
-
-## Test command
-
-Use these e.g. in an 'if' statement. Check status of a previously executed  
-test with `echo $?`.
-
-Syntax rule
-
-```text
-Put spaces around arguments and operators. It is done so Bash does not treat
-two parts as one variable
-[$name treated as one
-$name=="sth" as one.
-```
-
-```bash
-# Bracket form
-[ "$#" -ne 2 ]
-
-# No comparison, just check
-[ -x /usr/bin/sth ]
-
-# Negation in brackets
-[ ! "$VAR" -eq 2 ]
-
-# Text form
-test "$#" -ne 2
-
-# Negation in text form
-test ! "$VAR" -eq 2
-```
-
-Connecting tests with logical operators (different than in `[[ ]]`)
-
-```text
-# Logical operators inside
--a	- and
--o	- or
-[ sth -a sth2 -o sth3 ]
-
-# Logical operators outside
-&& || !
-[ test1 ] && [ test2 ] || [ test3 ]
-```
-
-## Extended test command
-
-It is a test command that has additional abilities in comparison with the basic one.  
-This one should be usually used instead of the basic one, but the basic one can be  
-used across different shells. This one may not work in other ones.  
-The syntax rules are the same as in the basic test. Everything should be separated with spaces.
-
-```bash
-# No word splitting by default example with comparison to single-bracket tests
-SOME_NAME="First Second"
-[ "$SOME_NAME" == "First Second" ]; echo $?   # Quoted variable not splitted - ok
-[ $SOME_NAME == "First Second" ]; echo $?     # Unquoted variable splitted - fail
-[[ "$SOME_NAME" == "First Second" ]]; echo $?  # Quoted variable not splitted - ok
-[[ $SOME_NAME == "First Second" ]]; echo $?    # Unquoted variable NOT splitted - ok
-```
-
-```bash
-# Pattern matching
-[[ $file == *.txt ]]
-```
-
-```bash
-# Match regex =~
-[[ "$RC0" =~ ^[0-9]+$ ]]
-```
-
-```bash
-# Boolean operators inside the brackets && ||
-```
-
-## Arithmetic expression operators
+### Arithmetic expression operators
 
 Arithmetic evaluation `(( ))` exists specifically for arithmetic.  
 `[[]]` and `[]` handle other general conditions like:  
@@ -934,7 +851,7 @@ Further topics:
 - C-style for loops
 ```
 
-## Arithmetic evaluation vs. arithmetic expansion
+### Arithmetic evaluation vs. arithmetic expansion
 
 Bash provides two constructs for evaluating arithmetic expressions: `(( ... ))` and `$(( ... ))`.  
 Both use the same arithmetic syntax and operators.
@@ -953,9 +870,148 @@ With `$(( ... ))`, the result of the expression is substituted:
 y=$(( 7 % 2 ))  # Command result substituted
 ```
 
-## Conditionals
+### Comparison operators
 
-### if-elif-else-fi
+Use these in a test command - see test command paragraph.  
+Usually we thing about such tests as 'a compared to b', but  
+some of these flags just check things on one argument.  
+This way it may look like 'check b', e.g.: `-x /path/scr`.
+
+Comparing numbers
+
+```text
+-eq - Equal
+-ne - Not equal
+-lt - Less than
+-le - Less than or equal
+-gt - Greater than
+-ge - Greater than or equal
+```
+
+Comparing strings
+
+```text
+=   - Equal
+==  - Equal
+!=  - Not equal
+<   - If comes before alphabetically
+>   - If comes after alphabetically
+```
+
+Files and directories
+
+```text
+-e  - exists
+-f  - exists and is a regular file
+-d  - exists and is a directory
+-r  - readable
+-w  - writable
+-x  - executable
+-s  - exists and is not empty
+-z  - exists and is empty
+-L  - symbolic link
+```
+
+File descriptors  
+This one may be a bit harder to understand.  
+It is about catching where do the stdin, stdout, stderr go.  
+It may be useful to e.g. color output text only if it goes to terminal and  
+keep it colorless when put to a file/pipe/etc.
+
+```text
+# Definition
+-t 0 - stdin is a terminal
+-t 1 - stdout is a terminal
+-t 2 - stderr is a terminal
+
+# [[ -t 1 ]] true
+./script.sh
+
+# [[ -t 1 ]] false
+./script.sh 1>/dev/null
+./script.sh > output.txt
+./script.sh | grep something
+```
+
+### Test command
+
+Use these e.g. in an 'if' statement. Check status of a previously executed  
+test with `echo $?`.
+
+Syntax rule
+
+```text
+Put spaces around arguments and operators. It is done so Bash does not treat
+two parts as one variable
+[$name treated as one
+$name=="sth" as one.
+```
+
+```bash
+# Bracket form
+[ "$#" -ne 2 ]
+
+# No comparison, just check
+[ -x /usr/bin/sth ]
+
+# Negation in brackets
+[ ! "$VAR" -eq 2 ]
+
+# Text form
+test "$#" -ne 2
+
+# Negation in text form
+test ! "$VAR" -eq 2
+```
+
+Connecting tests with logical operators (different than in `[[ ]]`)
+
+```text
+# Logical operators inside
+-a	- and
+-o	- or
+[ sth -a sth2 -o sth3 ]
+
+# Logical operators outside
+&& || !
+[ test1 ] && [ test2 ] || [ test3 ]
+```
+
+### Extended test command
+
+It is a test command that has additional abilities in comparison with the basic one.  
+This one should be usually used instead of the basic one, but the basic one can be  
+used across different shells. This one may not work in other ones.  
+The syntax rules are the same as in the basic test. Everything should be separated with spaces.
+
+```bash
+# No word splitting by default example with comparison to single-bracket tests
+SOME_NAME="First Second"
+[ "$SOME_NAME" == "First Second" ]; echo $?   # Quoted variable not splitted - ok
+[ $SOME_NAME == "First Second" ]; echo $?     # Unquoted variable splitted - fail
+[[ "$SOME_NAME" == "First Second" ]]; echo $?  # Quoted variable not splitted - ok
+[[ $SOME_NAME == "First Second" ]]; echo $?    # Unquoted variable NOT splitted - ok
+```
+
+```bash
+# Pattern matching
+[[ $file == *.txt ]]
+```
+
+```bash
+# Match regex =~
+[[ "$RC0" =~ ^[0-9]+$ ]]
+```
+
+```bash
+# Boolean operators inside the brackets && ||
+```
+
+## Control flow
+
+### Conditionals
+
+#### if-elif-else-fi
 
 if
 
@@ -1016,7 +1072,7 @@ if ./check_mount.sh; then
 fi
 ```
 
-### if-elif-else-fi oneliners
+#### if-elif-else-fi oneliners
 
 Due to hard readability it is not advised to make conditionals larger than  
 a simple 'if' as oneliners.
@@ -1039,7 +1095,7 @@ if-elif-else
 if [ "$#" -eq 1 ]; then echo "1 arg"; elif [ "$#" -eq 2 ]; then echo "2 args"; else echo "Other num. of args"; fi
 ```
 
-### case-esac
+#### case-esac
 
 Basic syntax  
 The case statement supports standard Bash globbing patterns in patterns (`*`, `?`, `[]`, `[^]`)  
@@ -1138,9 +1194,9 @@ case $ROLE in
 esac
 ```
 
-## Loops
+### Loops
 
-### for
+#### for
 
 ```bash
 # For loop - oneliner. Uses {1..10} which avoids using external seq cmd.
@@ -1159,7 +1215,7 @@ do
 done
 ```
 
-### while
+#### while
 
 ```bash
 # until loop difference
@@ -1167,7 +1223,7 @@ done
 # nested loops
 ```
 
-## Exit status
+### Exit status
 
 Every command and script in Bash returns an exit status when it finishes.
 Exit status is checked in the conditionals to determine the true/false values.
@@ -1195,7 +1251,7 @@ exit 1   # May indicate general, not catched fail
 exit 13  # May indicate some parsing error
 ```
 
-## Get an argument
+### Get an argument
 
 These are special variables used to retrieve arguments passed to the  
 script in which they are called.
@@ -1209,7 +1265,7 @@ echo "Second arg: $2"
 echo "Third arg: $3"
 ```
 
-## Check number of arguments
+### Check number of arguments
 
 Example for 3 args.
 
@@ -1230,47 +1286,9 @@ if [ "$#" -ne 3 ]; then
 fi
 ```
 
-## Brace expansion
+## Command execution and composition
 
-Provides various ways to expand a range into values.
-Don't use spaces inside the brackets, or it will not work correctly!
-
-```bash
-# echo {n..k} includes both <n:k> with step 1
-echo {1..10}
-
-# echo {n..k} where n > k
-echo {10..1}
-
-# echo {n..k..s} includes both <n:k> with step s
-echo {1..10..2}
-
-# echo {n..k..s} where n > k
-echo {10..1..2}
-
-# echo {n..k} where the range is in characters
-echo {a..f}
-
-# echo range of characters with a step
-echo {a..h..2}
-
-# expand predefined values
-# NOTE: No spaces between characters!
-# Spaces will determine delimiters between files names.
-touch file_{100,200,300}
-
-# nesting expansion
-echo a{s{1,2,3},g{1,2,3}}  # out: as1 as2 as3 ag1 ag2 ag3
-
-# cartesian combination
-echo s{1,2}{3,4}  # out: s13 s14 s23 s24
-
-# usage examples
-mkdir dir{1..10}
-echo dir{1..10}
-```
-
-## Brace command group
+### Brace command group
 
 Command group runs them in the current shell. It is important for variables usage and modification state.  
 The main reason is to treat multiple commands as a single unit, and to apply the same operation to all of them.
@@ -1308,18 +1326,7 @@ The main reason is to treat multiple commands as a single unit, and to apply the
 } > diag.log 2>&1
 ```
 
-## Command substitution
-
-Run a command and substitute its output into the surrounding command line as text.  
-It is important that this will pass the text, not the exit code e.g. to if statement.
-
-```bash
-# Print output from a command/pipe/etc.
-echo $(ls *.txt | grep Sample_*)
-SOME_VAR=$(python3 -c "print('ABCD1234')")
-```
-
-## Subshell
+### Subshell
 
 Run a command in an isolated child process. No output capture.
 Use e.g. to run a 'cd' that you dont' want to leak into the current shell.
@@ -1345,14 +1352,14 @@ echo $VAR  # '(date)'
 )
 ```
 
-## Sourcing
+### Sourcing
 
 ```bash
 source script.sh
 . script.sh
 ```
 
-## Connectors
+### Connectors
 
 ```text
 |
@@ -1361,7 +1368,11 @@ source script.sh
 ;
 ```
 
-## Redirection
+### Piping
+
+`|` - pipe used for redirection of first function's output as a second function's input
+
+### Redirection
 
 ```bash
 # > - Write to a file. Overwrites the existing content.
@@ -1384,6 +1395,46 @@ ls *.md /one/project/ >> list_of_projects_files.txt
 # Only redirect stderr to stdout without redirecting stdout anywhere explicitly
 2>&1
 ```
+
+### Heredoc
+
+Unquoted delimiter.  
+Delimiter can be set to a custom value: NAME/EOF/etc.
+
+```bash
+cat<<NAME
+[...]
+NAME
+
+cat<<EOF
+Hello $USERNAME
+$(whoami)
+EOF
+```
+
+The shell performs expansion inside the document:
+```bash
+# Variable value
+$VARIABLE
+
+# Command output
+$(command)
+`command`
+
+# Escaping characters
+\
+```
+
+Quoted delimiter.  
+Can use '' or "".
+
+```bash
+cat<<'NAME'
+[...]
+NAME
+```
+
+Shell performs no expansion. Content is treated literally.
 
 ## Functions
 
@@ -1441,47 +1492,13 @@ my_function 1 '2 a' $VAR
 my_function file_{1..20}.temp
 ```
 
-## Heredoc
-
-Unquoted delimiter.  
-Delimiter can be set to a custom value: NAME/EOF/etc.
-
-```bash
-cat<<NAME
-[...]
-NAME
-
-cat<<EOF
-Hello $USERNAME
-$(whoami)
-EOF
-```
-
-The shell performs expansion inside the document:
-```bash
-# Variable value
-$VARIABLE
-
-# Command output
-$(command)
-`command`
-
-# Escaping characters
-\
-```
-
-Quoted delimiter.  
-Can use '' or "".
-
-```bash
-cat<<'NAME'
-[...]
-NAME
-```
-
-Shell performs no expansion. Content is treated literally.
-
 ## Bash builtins
+
+You can check if a command is a builtin with
+
+```bash
+type -t command_name
+```
 
 ### Input output
 
