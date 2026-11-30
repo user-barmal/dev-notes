@@ -39,9 +39,9 @@ and the whole command is: 'cmd arg subarg --flag'
 | o    | [ovs-vsctl](#ovs-vsctl)                                                                                                             |
 | p    | [pgrep](#pgrep), [ping](#ping), [pkill](#pkill), [printenv](#printenv), [printf](#printf), [pwd](#pwd), [python3](#python3)         |
 | q    | [qpdf](#qpdf)                                                                                                                       |
-| r    | [read](#read), [rg](#rg), [rm](#rm), [rmdir](#rmdir), [route](#route), [rsync](#rsync)                                              |
-| s    | [screen](#screen), [sed](#sed), [seq](#seq), [set](#set), [shopt](#shopt), [sort](#sort), [ss](#ss), [su](#su), [systemctl](#systemctl) |
-| t    | [tail](#tail), [tar](#tar), [tcpdump](#tcpdump), [tee](#tee), [touch](#touch), [tmux](#tmux), [tr](#tr), [tree](#tree), [true](#true), [type](#type) |
+| r    | [read](#read), [readlink](#readlink), [rg](#rg), [rm](#rm), [rmdir](#rmdir), [route](#route), [rsync](#rsync)                       |
+| s    | [screen](#screen), [sed](#sed), [seq](#seq), [set](#set), [sha256sum](#sha256sum), [shopt](#shopt), [sort](#sort), [ss](#ss), [su](#su), [systemctl](#systemctl) |
+| t    | [tail](#tail), [tar](#tar), [tcpdump](#tcpdump), [tee](#tee), [timeout](#timeout), [touch](#touch), [tmux](#tmux), [tr](#tr), [tree](#tree), [true](#true), [type](#type) |
 | u    | [umount](#umount), [unzip](#unzip), [useradd](#useradd), [usermod](#usermod)                                                        |
 | v    | [veracrypt](#veracrypt), [vi](#vi), [vim](#vim), [virsh](#virsh)                                                                    |
 | w    | [watch](#watch), [wc](#wc), [wget](#wget), [which](#which)                                                                          |
@@ -943,6 +943,15 @@ echo $VARIABLE
 # Show prompt for user input
 read -p "Write your name: " $USERNAME
 echo $USERNAME
+```
+
+### readlink
+
+Resolve path
+
+```bash
+readlink -f ~
+readlink -f symbolic_link
 ```
 
 ### rg
