@@ -1201,7 +1201,11 @@ sudo tcpdump -i eth0 -nn prot1
 Redirect the output to both stdout and a log file.
 
 ```bash
+# Basic command
 ./setup-configuration.sh | tee configuration.log
+
+# Append instead of overwriting
+./script.sh | tee -a logfile.log
 ```
 
 ### timeout
@@ -1317,6 +1321,18 @@ Requires installation from a .deb package.
 ### vi
 
 Original text editor. A predecesor of vim.
+
+```text
+:w - write
+:wq - write and quit
+:!q - discard and quit
+:%s/searched-string/substitute-string/g  - %s for all lines, g - all occurrences in a line
+```
+
+```text
+# Search :%s//
+\v - "very magic" modifier
+```
 
 ### vim
 
