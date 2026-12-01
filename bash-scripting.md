@@ -1590,6 +1590,25 @@ type -t command_name
 
 #### shift
 
+In Bash functions, `shift` removes positional arguments from the left.
+
+
+This function will return:
+a b  
+c d  
+despite calling both times args 1 and 2. First shift removed 'a',  
+second removed 'b'.
+
+```bash
+function() {
+	echo $1 $2
+	shift
+	shift
+	echo $1 $2
+}
+function a b c d
+```
+
 [↑ Back to TOC](#Table-of-Contents)
 
 #### getopts
