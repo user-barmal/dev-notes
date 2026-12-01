@@ -960,7 +960,16 @@ readlink -f symbolic_link
 
 ### rm
 
-...
+```bash
+# Remove a file
+rm a_file
+
+# Remove a directory recursively (no automatic yes for conflicts)
+rm -r dir_and_subdirs
+
+# Remove a directory recursively with automatic yes to all conflicts (carefully)
+yes | rm -r dir_and_subdirs
+```
 
 ### route
 
@@ -1016,7 +1025,9 @@ sudo screen /dev/ttyUSB0 115200
 
 ### sed
 
-...
+(Stream EDitor)  
+Stream editor for filtering and transforming text. Very powerful CLI tool  
+for text processing.
 
 ### set
 
