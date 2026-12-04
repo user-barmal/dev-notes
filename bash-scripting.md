@@ -1264,6 +1264,13 @@ do
 	some_steps.sh
 done
 
+# Using a variable to store arguments - it is not quoted to expand to separate args
+INP_ARGS="arg1 arg2 arg3"
+for i in $INP_ARGS;
+do
+	some_work.sh $i
+done
+
 # Using seq (and command expand in general)
 for i in $(seq 1 10)
 do
