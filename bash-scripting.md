@@ -479,9 +479,15 @@ echo ${VAR,}  # aaBcCc123
 # Uppercase first character
 echo ${VAR^}  # AaBbCc123
 
+# All caps
+echo ${VAR^^}  # AABBCC123
+
 # Pattern matching
 echo ${VAR,,[AEIOU]}
 echo ${VAR^^[a-z]}
+
+VAR="abc bcd abc acd"
+echo ${VAR^^[ab]}  # ABc Bcd ABc Acd
 ```
 
 Prefix/suffix
@@ -1436,26 +1442,36 @@ source script.sh
 
 ### Redirection
 
+Redirection consists of two parts: stdout (1) and stderr (2)  
+and two styles of write: overwrite `>` and append `>>`.
+
 ```bash
-# > - Write to a file. Overwrites the existing content.
+# > - Write stdout to a file. Overwrites the existing content.
 echo "Hello $USERNAME" > hello.txt
 cat log_data.log > file_to_send.log
 ls *.md > all_md_files_in_dir.txt
 
-# >> - Append to a file. It won't overwrite the content.
+# >> - Append stdout to a file. It won't overwrite the content.
 echo "Another line in the file" >> hello.txt
 cat single_log.log >> master_log.log
 ls *.md /one/project/ >> list_of_projects_files.txt
+
+# pass stdout and stderr to separate logs with different type of write
+execute_script.sh > stdout_log.log 2>>stderr_log.log
+
+# instruct to pass stderr to stdout with `&`. Append syntax does not apply here.
+execute_script.sh 1>stdout_log.log 2>&1
+
+# Only redirect stderr to stdout without redirecting stdout anywhere explicitly
+2>&1
+
+# Discard by passing to /dev/null. Discard stdout and stderr if executed only for results
+execute_script.sh 1>stdout_log.log 2>/dev/null
 ```
 
 ```text
 >>>
 <
-2>&1
-/dev/null
-
-# Only redirect stderr to stdout without redirecting stdout anywhere explicitly
-2>&1
 ```
 
 [↑ Back to TOC](#Table-of-Contents)
@@ -1590,7 +1606,8 @@ type -t command_name
 
 #### shift
 
-In Bash functions, `shift` removes positional arguments from the left.
+In Bash functions, `shift` removes positional arguments from the left.  
+Useful when you don't know a fixed number of arguments and process one by one.
 
 
 This function will return:
@@ -1721,6 +1738,16 @@ for i in {1..10}; do your_command >/dev/null || break; done
 
 # Stdout supression and exit script outside of a loop
 your_command >/dev/null || exit 1
+```
+
+Input sanitization function - user input vs. allowed actions
+
+```bash
+```
+
+Show menu
+
+```bash
 ```
 
 [↑ Back to TOC](#Table-of-Contents)
