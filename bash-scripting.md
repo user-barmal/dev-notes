@@ -589,13 +589,21 @@ For more info on this, look into arithmetics `((...))`
 
 Local vs. global variables
 
-'local' hides the exit status.
-In the following case, it will show the 'local' command status, not 'some_command'.
+`local` hides the exit status of the inner command.
+In the following case, it will show the `local` command exit status (0 - success),  
+not `some_failing_command` exit status (1 - fail). The inner command may fail  
+but the local on x was successful and it will overwrite the last command output `$?`.  
+It may seem as the assignment itself overwrites the inner state, but it is the  
+`local` command, see the example below.
 
 ```bash
+my_func_1() {
+	x=$(some_failing_command)
+	echo $?  # prints: 1
+
 my_func() {
 	local x=$(some_command)
-	echo $?
+	echo $?  # prints: 0
 }
 ```
 
