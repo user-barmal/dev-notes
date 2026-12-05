@@ -1271,6 +1271,13 @@ do
 	some_work.sh $i
 done
 
+# Using an array - it is not quoted to expand to separate args
+INP_ARGS=("FIRST", "SECOND", "THIRD")
+for i in ${INP_ARGS[@]};
+do
+	some_work.sh $i
+done
+
 # Using seq (and command expand in general)
 for i in $(seq 1 10)
 do
