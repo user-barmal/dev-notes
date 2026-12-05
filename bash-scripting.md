@@ -1666,6 +1666,22 @@ function a b c d
 
 #### declare
 
+Indexed array
+
+```bash
+declare -a empty_array
+empty_array[0]="element-1"
+empty_array[1]="element-2"
+
+declare -a arr=("element-1" "element-2" "element-3")
+```
+
+Declarative array with key-value pairs
+
+```bash
+declare -A arr=([name]="John" [age]=30)
+```
+
 [↑ Back to TOC](#Table-of-Contents)
 
 #### typeset
