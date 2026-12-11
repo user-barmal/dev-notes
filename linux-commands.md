@@ -1198,7 +1198,7 @@ sudo tcpdump -i eth0 -nn prot1
 
 ### tee
 
-Redirect the output to both stdout and a log file.
+Redirect the stdout output to both stdout and a log file.
 
 ```bash
 # Basic command
@@ -1229,6 +1229,7 @@ tmux new -s myprocess
 
 # Deattach
 # Through shortcuts: Ctrl+B, then D.
+# If session created by just 'tmux' a default name will be created.
 
 # Log back in
 tmux attach -t myprocess
@@ -1240,7 +1241,13 @@ tmux list-windows -a
 
 ### tr
 
-...
+```bash
+# Change type of quotes from '' to ""
+tr "'" '"' < input.file > output.file
+
+# Change type of quotes with piping
+cat input.file | tr "'" '"'
+```
 
 ### traceroute
 
