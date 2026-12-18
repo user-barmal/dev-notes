@@ -120,6 +120,11 @@ revert <commit_number>				- Reverts the commit with written number and commits t
 						  This way we have the commit and the reverse commit above.
 ```
 
+## show
+
+```text
+show <commit_hash>				- Output the differences introduced by a commit with the passed hash.
+```
 ## switch
 
 	-c feature_br_name --track alias/feature_br_name - Create a local branch for a remote one and immediatelly pull all the content to it so they match.
