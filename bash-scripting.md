@@ -129,6 +129,25 @@ Builtin commands can be mentioned.
 * [Best practices](#Best-practices)
 * [Patterns and code examples](#Patterns-and-code-examples)
 
+## Bash and environment
+
+Bash is a process - a running program with its own internal state:
+- shell variables
+- functions
+- aliases
+- history
+- options
+- etc.
+All that lives in Bash internal memory and is invisible for other processes.
+
+The environment is the OS-level data structure attached to every process.
+It is a flat table of KEY=VALUE pairs that the kernel passes to a new program.
+It has nothing to do with Bash specifically - C programs, daemons, kernel itself have one.
+They can be inspected with `printenv` and internal Bash variables won't show in this
+command's output.
+
+Exported value will be removed when the process that created it stops or when it is `unset`.
+
 ## Bash expansion order
 
 This is advanced for the first paragraph, but it's crucial for the following ones.  
@@ -614,7 +633,7 @@ my_func() {
 Bash variables
 
 ```bash
-$?
+$? - print the last command exit code. Can be used in a oneliner `command1; echo "exit code: $?"`
 $N
 $*
 $@
