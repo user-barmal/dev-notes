@@ -138,6 +138,15 @@ awk '{print $NF}' filename.txt
 echo "awk will only print: THIS" | awk '{print $NF}'
 ```
 
+AWK special characters
+
+```text
+$0 - the whole row
+$n - n-th column in a row. N is a placeholder for a number.
+NF - number of columns in a row
+$NF - the last column in a row
+```
+
 ### bridge
 
 ```bash
@@ -214,6 +223,38 @@ cp -r /path/to/source_dir/. /path/to/destination_dir/
 # Copy while preserving file attributes (permissions, timestamps, ownership)
 cp -a /path/to/source_dir /path/to/destination_dir
 ```
+
+### crontab
+
+Crontab is used to run actions periodically. It uses a special file to store them and  
+has a specific syntax for the settings.
+Use site like `crontab.guru` to generate random values and see how they translate to specific timing.
+Note that the data from this file undergoes an interpretation, so e.g. date '%' sign fails the line
+in this form and requires an escape character '\%'.
+
+```text
+# Crontab row
+* * * * * your_job.sh
+minue hour day month weekday
+```
+
+```bash
+# Edit crontab file
+crontab -e
+
+# Print jobs to terminal
+crontab -l
+```
+
+Log crontab cmd output
+
+```text
+* * * * * your_command.sh >> "$HOME/cron.log" 2>&1
+```
+
+### cryptsetup
+
+...
 
 ### curl
 
@@ -1235,6 +1276,20 @@ Redirect the stdout output to both stdout and a log file.
 
 # Append instead of overwriting
 ./script.sh | tee -a logfile.log
+
+# Move both stdout and stderr. Different streams buffering may make messages out of order.
+./script.sh 2>&1 | tee logfile.log
+```
+
+### telnet
+
+Legacy unencrypted TCP/IP client-server protocol. Default port - 23. SSH replaces Telnet in newer setups.
+
+```bash
+# Basic conneciton syntax
+telnet $SERVER_IP $TELNET_PORT
+
+# To exit: 'Ctrl+]' and then type 'quit' and click 'Enter'.
 ```
 
 ### timeout
