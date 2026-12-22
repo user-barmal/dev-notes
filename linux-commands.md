@@ -24,25 +24,25 @@ and the whole command is: 'cmd arg subarg --flag'
 |------|-------------------------------------------------------------------------------------------------------------------------------------|
 | a    | [alsamixer](#alsamixer), [aplay](#aplay), [apropos](#apropos), [apt](#apt), [apt-get](#apt-get), [arecord](#arecord), [arp](#arp), [awk](#awk)           |
 | b    | [bridge](#bridge), [busybox](#busybox)                                                                                              |
-| c    | [cd](#cd), [chmod](#chmod), [chown](#chown), [convert](#convert), [cp](#cp), [crontabl](#crontab), [cryptsetup](#cryptsetup), [curl](#curl), [cut](#cut) |
+| c    | [cd](#cd), [chattr](#chattr), [chmod](#chmod), [chown](#chown), [convert](#convert), [cp](#cp), [crontab](#crontab), [cryptsetup](#cryptsetup), [curl](#curl), [cut](#cut) |
 | d    | [darktable-cli](#darktable-cli), [date](#date), [dd](#dd), [df](#df), [diff](#diff), [dmesg](#dmesg), [docker](#docker), [dpkg](#dpkg), [du](#du) |
 | e    | [echo](#echo), [env](#env), [eval](#eval), [exit](#exit)                                                                            |
 | f    | [false](#false), [ffmpeg](#ffmpeg), [find](#find), [fusermount](#fusermount)                                                        |
 | g    | [git](#git), [glow](#glow), [grep](#grep)                                                                                           |
 | h    | [head](#head)                                                                                                                       |
 | i    | [ifconfig](#ifconfig), [ip](#ip)                                                                                                    |
-| j    | [journalctl](#journalctl), [jq](#jq)                                                                                                |
+| j    | [john](#john), [journalctl](#journalctl), [jq](#jq)                                                                                 |
 | k    | [keepassxc](#keepassxc)                                                                                                             |
-| l    | [less](#less), [ln](#ln), [ls](#ls), [lsmod](#lsmod)                                                                                |
+| l    | [less](#less), [ln](#ln), [ls](#ls), [lsattr](#lsattr), [lsmod](#lsmod)                                                                                |
 | m    | [man](#man), [mkdir](#mkdir), [mktemp](#mktemp), [more](#more), [mount](#mount), [mpv](#mpv), [mv](#mv)                             |
-| n    | [ncdu](#ncdu), [nslookup](#nslookup)                                                                                                |
+| n    | [nano](#nano), [nc](#nc), [ncdu](#ncdu), [nslookup](#nslookup)                                                                                                |
 | o    | [ovs-vsctl](#ovs-vsctl)                                                                                                             |
 | p    | [pgrep](#pgrep), [ping](#ping), [pkill](#pkill), [printenv](#printenv), [printf](#printf), [pwd](#pwd), [python3](#python3)         |
 | q    | [qpdf](#qpdf)                                                                                                                       |
 | r    | [read](#read), [readlink](#readlink), [rg](#rg), [rm](#rm), [rmdir](#rmdir), [route](#route), [rsync](#rsync)                       |
-| s    | [screen](#screen), [sed](#sed), [seq](#seq), [set](#set), [sha256sum](#sha256sum), [shopt](#shopt), [sort](#sort), [ss](#ss), [su](#su), [systemctl](#systemctl) |
-| t    | [tail](#tail), [tar](#tar), [tcpdump](#tcpdump), [tee](#tee), [timeout](#timeout), [touch](#touch), [tmux](#tmux), [tr](#tr), [tree](#tree), [true](#true), [type](#type) |
-| u    | [umount](#umount), [unzip](#unzip), [useradd](#useradd), [usermod](#usermod)                                                        |
+| s    | [screen](#screen), [sed](#sed), [seq](#seq), [set](#set), [sha256sum](#sha256sum), [shopt](#shopt), [sort](#sort), [ss](#ss), [su](#su), [sudo](#sudo), [systemctl](#systemctl) |
+| t    | [tail](#tail), [tar](#tar), [tcpdump](#tcpdump), [tee](#tee), [telnet](#telnet), [timeout](#timeout), [touch](#touch), [tmux](#tmux), [tr](#tr), [tree](#tree), [true](#true), [type](#type) |
+| u    | [uid](#uid), [umount](#umount), [unzip](#unzip), [useradd](#useradd), [usermod](#usermod)                                                        |
 | v    | [veracrypt](#veracrypt), [vi](#vi), [vim](#vim), [virsh](#virsh)                                                                    |
 | w    | [watch](#watch), [wc](#wc), [wget](#wget), [which](#which)                                                                          |
 | x    | [xargs](#xargs), [xxd](#xxd)                                                                                                        |
@@ -170,6 +170,10 @@ cd /
 # Go back to the previous directory, e.g. after you did `cd ~`.
 cd -
 ```
+
+### chattr
+
+...
 
 ### chmod
 
@@ -665,11 +669,26 @@ tuntap
 	add mode tap vport1
 ```
 
+### john
+
+Password-cracking tool. Requires installation: `sudo apt install john`.
+
+```bash
+john --format=crypt --wordlist/usr/share/wordlist/rockyou.txt hash.txt
+```
+
+### journalctl
+
+...
+
 ### jq
 
 Lightweight library for working with JSON files.
 
 ```bash
+# Pretty-print the whole JSON file
+jq . file.json
+
 # Sorted-read first level keys from a JSON file. Output list [,,]
 jq 'keys' file.json
 
@@ -679,6 +698,12 @@ jq 'keys_unsorted' file.json
 # Read first level keys from a JSON file. Raw output one per line.
 # -r makes it remove "" around keys names. Second difference is keys vs keys[]
 jq -r 'keys[]' file.json
+
+# Read data for a first level key. Names with special characters need to be quoted
+jq '."vms-kvm-t0"' test_suites.json
+
+# Output data for multiple levels deep
+jq '."vms-kvm-t0".vlan.cases' test_suites.json
 ```
 
 ### keepassxc
@@ -733,6 +758,10 @@ Example aliases
 alias ll='ls -alh'
 alias lla='ls -lA'
 ```
+
+### lsattr
+
+...
 
 ### lsmod
 
