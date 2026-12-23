@@ -143,6 +143,10 @@ ssh-keygen -t ed25519
 ssh-keygen -lf ~/.ssh/id_ed25519.pub
 ```
 
+## /etc/ssh/ssh_config
+
+...
+
 ## /etc/ssh/sshd_config
 
 ```text

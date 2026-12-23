@@ -1629,6 +1629,15 @@ type -t command_name
 
 #### read
 
+```text
+-r - literal interpretation of '\'
+-p - shows prompt when waiting for data
+```
+
+```bash
+read -r p - p will be the variable where the input is stored. Var name can be changed.
+```
+
 [↑ Back to TOC](#Table-of-Contents)
 
 #### printf
@@ -1724,11 +1733,21 @@ declare -A arr=([name]="John" [age]=30)
 
 #### trap
 
+Register handlers for signals DEBUG/ERR/EXIT.
+
 [↑ Back to TOC](#Table-of-Contents)
 
 ### Shell control
 
 #### set
+
+```text
+-e - errexit
+-u - noundef
+-v - verbose
+-x - xtrace
+ - noprofile
+```
 
 [↑ Back to TOC](#Table-of-Contents)
 
@@ -1805,6 +1824,33 @@ Input sanitization function - user input vs. allowed actions
 Show menu
 
 ```bash
+```
+
+Pass Bash variables to a python3 script
+
+Recommended over os.environ as no variables are exported, it is just a simple pass.
+
+sys.argv
+
+```bash
+VAR=value
+python3 -c "import sys; print(sys.argv[1])" "$VAR"
+```
+
+os.environ with export
+
+```bash
+# shell variable - not in the environment
+VAR=value
+# exported to the environment
+export VAR
+python3 -c "import os; print(os.environ['VAR'])"
+```
+
+os.environ single line without export
+
+```bash
+VAR=value python3 -c 'import os; print(os.environ["VAR"])'
 ```
 
 [↑ Back to TOC](#Table-of-Contents)
