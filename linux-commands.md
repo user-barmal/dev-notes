@@ -207,6 +207,8 @@ mkdir factor_70 && ls -1 *[jpg,JPG,png] | xargs -I {} convert {} -quality 70 ./f
 
 ### cp
 
+Note: cp has no exclusion flag.
+
 ```bash
 # Simple copy of a file
 cp /path/copy/this/file /target/path
